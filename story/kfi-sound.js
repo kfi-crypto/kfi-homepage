@@ -1,4 +1,5 @@
 /* KFI 이야기 — 배경음악과 내레이션.
+   소리를 켜면 영상이 보통 속도(1배)로 재생되어 장면마다 내레이션이 다 들어갑니다. 소리가 꺼져 있으면 1.5배로 재생됩니다(window.__svRate).
    소리는 사용자가 '소리 켜기'를 눌러야 시작됩니다(브라우저 자동재생 정책).
    영상 엔진이 공개하는 window.__svState()의 재생 시점(T)을 읽어 음악 위치와 장면별 내레이션을 맞춥니다. */
 (() => {
@@ -32,11 +33,12 @@
       ctx = new AC(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
       musicG = ctx.createGain(); musicG.gain.value = MUSIC; musicG.connect(master); narrG = ctx.createGain(); narrG.connect(master);
     }
-    on = !on; ctx.resume();
+    on = !on; ctx.resume(); setRate();
     if (on && !ready && !loading) { loading = true; paint(); try { await load(); } catch (e) { on = false; } loading = false; }
     if (on) { fade(1, .6); lastBeat = -1; lastT = -1; } else { fade(0, .35); setTimeout(() => { if (!on) ctx.suspend(); }, 450); }
-    paint();
+    setRate(); paint();
   }
+  const setRate = () => { if (on) window.__svRate = 1; else delete window.__svRate; };
   const fade = (v, s) => { const g = master.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + s); };
 
   const stopMusic = () => { if (musicSrc) { try { musicSrc.stop(); } catch (e) {} musicSrc.disconnect(); musicSrc = null; } };
