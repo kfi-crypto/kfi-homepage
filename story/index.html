@@ -80,7 +80,8 @@ html.lite body.night .sv-tag:not(.v):not(.chip){background:rgba(14,18,48,.93)}ht
 .sv-rail li.on{color:#fff}.sv-rail li.on::before{background:var(--gold)}
 
 .sv-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;white-space:nowrap;opacity:0;box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
-.sv-tag b{font-weight:780}.sv-tag span{color:var(--muted);font-weight:600}
+.sv-tag b{font-weight:780}
+.sv-tag{will-change:transform,opacity}.sv-tag span{color:var(--muted);font-weight:600}
 .sv-tag.g{box-shadow:0 0 0 2px var(--gold),0 14px 30px -16px rgba(0,0,0,.5)}
 .sv-tag.q b{font-size:20px;line-height:1}
 .sv-tag.v{padding:8px 14px;background:var(--ink);color:#fff;font-size:22px}
@@ -189,15 +190,17 @@ body.night:not(.past) .vs{background:rgba(255,255,255,.1)}body.night:not(.past) 
 /* first paint: a still of the engine's own first frame (same framing: the camera keeps a fixed vertical field of view),
    with the post-processing vignette redrawn in CSS so it matches at any window shape; fades out once the 3D scene draws */
 .sv-pin{background:#04061a}.sv-load{display:none}
-.sv-poster{position:absolute;inset:0;pointer-events:none;background:url(frames/t1.webp) 50% 50%/auto 100% no-repeat #04061a;transition:opacity .7s ease}
+.sv-poster{position:absolute;inset:0;pointer-events:none;background:url(frames/t1.webp) 50% 50%/auto 100% no-repeat #04061a;transition:opacity .5s ease}
 .sv-poster::after{content:"";position:absolute;inset:0;background:radial-gradient(71.43% 89.29% at 50% 50%,rgba(0,0,0,0) 35%,rgba(0,0,0,.016) 45%,rgba(0,0,0,.059) 55%,rgba(0,0,0,.12) 65%,rgba(0,0,0,.19) 75%,rgba(0,0,0,.26) 85%,rgba(0,0,0,.321) 95%,rgba(0,0,0,.364) 105%,rgba(0,0,0,.38) 115%)}
 .sv-poster.done{opacity:0}
 @media (min-aspect-ratio:12/5){.sv-poster{background-size:cover}}
 @media (max-aspect-ratio:9/10){.sv-poster,.sv-pin.nogl{background-image:url(frames/t1m.webp)}}
-html.svpre .sv-b[data-a="0"]{visibility:visible;animation:svPre 1s .15s cubic-bezier(.2,.7,.2,1) both}
+html.svpre .sv-b[data-a="0"]{visibility:visible;opacity:1}
+html.svpre .sv-b[data-a="0"] .sv-h{animation:svPre .95s .1s cubic-bezier(.2,.7,.2,1) both}
+html.svpre .sv-b[data-a="0"] .sv-p{animation:svPre .9s .42s cubic-bezier(.2,.7,.2,1) both}
 @keyframes svPre{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sv-ctrl,.sv-hint{animation:svFade .6s backwards}@keyframes svFade{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){html.svpre .sv-b[data-a="0"]{animation:none;opacity:1}.sv-ctrl,.sv-hint{animation:none}}
+@media (prefers-reduced-motion:reduce){html.svpre .sv-b[data-a="0"] .sv-h,html.svpre .sv-b[data-a="0"] .sv-p{animation:none}.sv-ctrl,.sv-hint{animation:none}}
 .sv-card h3+dl{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.sv-load i::after{animation:none}}
 @media (max-aspect-ratio:9/10){.sv-acts{display:none}}
