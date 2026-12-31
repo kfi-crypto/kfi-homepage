@@ -72,6 +72,8 @@ html.lite body.night .sv-tag:not(.v):not(.chip){background:rgba(14,18,48,.93)}ht
 .sv-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600}
 .sv-legend li{display:flex;align-items:center;gap:8px}
 .sv-legend li::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.sv-legend li::before{outline:1px solid rgba(255,255,255,.3);outline-offset:-1px}
+@media (max-aspect-ratio:9/10){.sv-tag.u-div,.sv-tag.u-own,.sv-tag.u-empty{display:none}}
 
 .sv-rail{position:absolute;left:max(24px,7vw);bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;margin:0;padding:0;list-style:none;opacity:0;z-index:2}
 .sv-rail li{position:relative;padding:14px 24px 0 0;font-size:14px;font-weight:700;color:rgba(255,255,255,.45)}
