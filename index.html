@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="story/frames/t1.webp" as="image" media="(min-aspect-ratio: 9/10)"><link rel="preload" href="story/frames/t1m.webp" as="image" media="(max-aspect-ratio: 9/10)">
 <meta name="naver-site-verification" content="5ccfea673b2b25aeb74d9307068f9a4f5772d0ed" />
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YR8Z4WFVBE"></script>
@@ -970,7 +971,7 @@ section[id]:not(#top):not(#vision){contain-intrinsic-size:auto 1000px}html:not(.
 @media (prefers-reduced-motion:reduce){.haw,.haw::after{animation:none}.haw::after{display:none}}
 
 /* KFI 이야기: the film plays first, the homepage continues below it */
-.kfi-intro{position:relative;z-index:72;height:100vh;height:100svh;margin:0;padding:0!important;background:#070a24}
+.kfi-intro{position:relative;z-index:72;height:100vh;height:100svh;margin:0;padding:0!important;background:#070a24 url(story/frames/t1.webp) center/cover no-repeat}@media (max-aspect-ratio:9/10){.kfi-intro{background-image:url(story/frames/t1m.webp)}}
 .kfi-intro iframe{display:block;width:100%;height:100%;border:0}
 body.in-intro .progress,body.in-intro .fab,body.in-intro .chatbox{opacity:0;pointer-events:none}
 .progress,.fab{transition:opacity .4s}

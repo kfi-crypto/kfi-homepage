@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add("embed")</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="frames/t1.webp" as="image" media="(min-aspect-ratio: 9/10)"><link rel="preload" href="frames/t1m.webp" as="image" media="(max-aspect-ratio: 9/10)">
 <title>KFI 이야기 · 다시 불이 켜지는 집 | 한국금융투자</title>
 <link rel="canonical" href="https://kfi.ai.kr/story/">
 <meta name="theme-color" content="#070a24">
@@ -183,6 +184,10 @@ body.night:not(.past) .vs{background:rgba(255,255,255,.1)}body.night:not(.past) 
 .sv-load i::after{content:"";position:absolute;inset:0;width:40%;background:var(--gold);animation:svl 1s ease-in-out infinite}
 @keyframes svl{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 .sv-load.done{opacity:0;visibility:hidden}
+.sv-pin,.sv-load{background:#04061a url(frames/t1.webp) center/cover no-repeat}
+.sv-load{place-items:end center;padding-bottom:calc(16vh + env(safe-area-inset-bottom,0px))}
+@media (max-aspect-ratio:9/10){.sv-pin,.sv-pin.nogl,.sv-load{background-image:url(frames/t1m.webp)}}
+.sv-card h3+dl{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.sv-load i::after{animation:none}}
 @media (max-aspect-ratio:9/10){.sv-acts{display:none}}
 
@@ -261,12 +266,11 @@ body.night .sv-tag.g{box-shadow:0 0 0 1.5px var(--gold),0 14px 30px -16px rgba(0
     <div class="sv-b c" data-a=".88" data-b="1"><h2 class="sv-h">데이터와 AI로,<br>모든 집의 가치를 투명하게.</h2><p class="sv-p">보이지 않던 집의 가치, AI가 기준을 세웁니다.</p></div>
 
     <aside class="sv-card" aria-label="분석 요약 예시">
-      <h3>분석 요약</h3><p class="sub">시연용 가상 물건</p>
+      <h3>분석 요약</h3>
       <dl><dt>권리</dt><dd><span class="ok">인수 권리 없음</span></dd><dt>명도</dt><dd>B등급</dd><dt>입지</dt><dd>72.0점</dd><dt>실질 수익률</dt><dd>4.3%</dd><dt>AI 1차 분석</dt><dd>3초</dd></dl>
     </aside>
     
     <ol class="sv-rail" aria-hidden="true"><li>권리</li><li>명도</li><li>입지</li><li>수익</li></ol>
-    <span class="sv-demo">시연용 가상 데이터</span>
     <a class="sv-skip" href="https://kfi.ai.kr/#top">홈페이지로 바로 가기</a>
   </div>
 </section>
